@@ -14,7 +14,7 @@ Write a record when a pull request settles a meaningful architecture or product 
 ## Steps
 
 1. Collect the facts from the user, the issue or the pull request: the context, the decision and its consequences. Never invent the reasons for a decision. If something is missing, ask.
-2. Find the next number. List `docs/architecture/decisions/ADR[0-9][0-9][0-9]-*.md`, take the highest number and add one. Use three digits with leading zeros, and start at `ADR001` when the folder has no records. Never reuse a number, even if a record was deleted. Create the folder if it does not exist.
+2. Find the next number. List `docs/architecture/decisions/ADR[0-9][0-9][0-9]-*.md`, take the highest number and add one. Use three digits with leading zeros, and start at `ADR001` when the folder has no records. Never reuse a number, even if a record was deleted.
 3. Name the file `ADRXXX-summary-kebab-case.md`, with `XXX` replaced by the number. The summary is 3 to 6 lowercase words with hyphens that name the decision, for example `ADR007-use-prisma-migrate-for-schema-changes.md`. Use only the letters a to z, digits and hyphens.
 4. Write the record with the template below. Use today's date (`date +%F`) and `Accepted` as the status, unless the user says the decision is still proposed.
 5. Keep it short. One idea per paragraph, plain words, and no sentence split across lines.
