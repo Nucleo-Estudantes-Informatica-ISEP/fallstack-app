@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/.github/ISSUE_TEMPLATE"]
+    "includes": ["**", "!**/.github/ISSUE_TEMPLATE", "!**/SKILL.md"]
   },
   "formatter": {
     "enabled": true,
