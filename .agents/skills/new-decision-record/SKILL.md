@@ -14,14 +14,19 @@ Write a record when a pull request settles a meaningful architecture or product 
 ## Steps
 
 1. Collect the facts from the user, the issue or the pull request: the context, the decision and its consequences. Never invent the reasons for a decision. If something is missing, ask.
-2. Find the next number. Run the command below. It prints the highest number ever used, taken from current files, git history (including deleted records) and every fetched branch, and prints nothing when there is none.
+2. Find the next number. Run the command below. It needs the complete git history, so it turns a shallow checkout into a full one first. It prints the highest number ever used, taken from current files, git history (including deleted records) and every fetched branch, and prints nothing when there is none.
 
    ```sh
    git fetch --all --quiet
-   { git log --all --name-only --pretty=format: -- docs/architecture/decisions; ls docs/architecture/decisions 2>/dev/null; } | grep -o 'ADR[0-9]\{3\}' | sort -u | tail -1
+   if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow --quiet; fi
+   if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+     echo "SHALLOW: do not number the record" >&2
+   else
+     { git log --all --name-only --pretty=format: -- docs/architecture/decisions; ls docs/architecture/decisions 2>/dev/null; } | grep -o 'ADR[0-9]\{3\}' | sort -u | tail -1
+   fi
    ```
 
-   Add one to the result, with three digits and leading zeros, and use `ADR001` when it prints nothing. Never reuse a number.
+   If it prints `SHALLOW`, the history is incomplete. Stop, do not pick a number, and tell the user. Otherwise add one to the result, with three digits and leading zeros, and use `ADR001` when it prints nothing. Never reuse a number.
 3. Name the file `ADRXXX-summary-kebab-case.md`, with `XXX` replaced by the number. The summary is 3 to 6 lowercase words with hyphens that name the decision, for example `ADR007-use-prisma-migrate-for-schema-changes.md`. Use only the letters a to z, digits and hyphens.
 4. Write the record with the template below. Use today's date (`date +%F`) and `Accepted` as the status, unless the user says the decision is still proposed.
 5. Keep it short. One idea per paragraph, plain words, and no sentence split across lines.
