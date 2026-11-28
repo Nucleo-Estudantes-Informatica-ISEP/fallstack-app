@@ -1,8 +1,8 @@
 # @fallstack/ops
 
-The container that starts and stops the FallStack stack according to the season.
+## Description
 
-## Role
+The container that starts and stops the FallStack stack according to the season.
 
 - Reads the phase dates from `season.json` and works out the current phase.
 - Compares the running resources with the ones that phase needs, through the Coolify API, and starts or stops only the difference. Running it again changes nothing.
@@ -10,10 +10,12 @@ The container that starts and stops the FallStack stack according to the season.
 - Setting `MAINTENANCE_UNTIL` keeps the stack up until that date.
 - Holds the Coolify API token. It has no public domain and is not reachable from outside.
 
-## Stack
+Built with a small Alpine image with `curl` and `jq`, and a shell script.
 
-A small Alpine image with `curl` and `jq`, and a shell script.
+## Contributing
 
-## Status
+See the [root README](../../README.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Project status
 
 Scaffold only. The script, the image and the deploy setup arrive with this app.

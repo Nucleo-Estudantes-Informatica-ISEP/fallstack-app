@@ -1,14 +1,16 @@
 # FallStack
 
+[![CI](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/actions/workflows/ci.yml)
+[![Security](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/actions/workflows/security.yml)
+[![License: AGPL v3](https://img.shields.io/github/license/Nucleo-Estudantes-Informatica-ISEP/fallstack-app)](LICENSE)
+
+## Description
+
 FallStack connects ISEP students with companies, internships and career opportunities through talks, stands and networking activities.
 
 This repository is the new FallStack platform. It splits the Next.js monolith in [fallstack-website](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-website) into a client web app, an admin app and a common API. Editions share this repository and are tagged `<year>-edition`.
 
-## Status
-
-The repository holds the monorepo scaffold, tooling and CI. The application code has not been written yet.
-
-## Layout
+### Repository layout
 
 | Path                       | What it holds                                                                |
 | -------------------------- | ---------------------------------------------------------------------------- |
@@ -23,43 +25,65 @@ The repository holds the monorepo scaffold, tooling and CI. The application code
 | `docs/`                    | Architecture and decision records.                                           |
 | `infra/`                   | Infrastructure.                                                              |
 
-The workspaces are `@fallstack/<name>`. Each app has its own README.
+The workspaces are named `@fallstack/<name>`. Each app has its own README.
 
-## Run locally
+## Installation
 
-Requires the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version in the `packageManager` field of [`package.json`](package.json). See [pnpm.io/installation](https://pnpm.io/installation) to install pnpm.
+### Requirements
 
-1. Clone and install:
+- The Node.js version in [`.nvmrc`](.nvmrc).
+- The pnpm version in the `packageManager` field of [`package.json`](package.json). See [pnpm.io/installation](https://pnpm.io/installation) to install it.
 
-   ```bash
-   git clone https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app.git
-   cd fallstack-app
-   pnpm install
-   ```
+### Steps
 
-2. Run the checks from the repository root:
+```bash
+git clone https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app.git
+cd fallstack-app
+pnpm install
+```
 
-   ```bash
-   pnpm build
-   pnpm lint
-   pnpm typecheck
-   pnpm test
-   ```
+## Usage
 
-Turborepo runs each task in every workspace that defines a script with that name. Workspaces without one are skipped, so these commands do nothing yet. `pnpm format` fixes formatting with Biome.
+Run these from the repository root:
 
-## Continuous integration
+```bash
+pnpm build      # build every workspace
+pnpm lint       # Biome, then the lint script of each workspace
+pnpm typecheck  # typecheck every workspace
+pnpm test       # run the tests of every workspace
+pnpm format     # fix formatting with Biome
+```
 
-Every pull request into `dev` or `main` runs `Test, typecheck, lint & build`, the organisation's `Security` checks (secret scan and dependency review) and GitGuardian. On pull requests, Turborepo runs only the workspaces the change affects, and the workspaces that depend on them.
+Turborepo runs each task in every workspace that defines a script with that name. Workspaces without one are skipped, so these commands do nothing yet.
 
-## Working with AI agents
+## Support
 
-[`AGENTS.md`](AGENTS.md) holds the rules for AI agents. Run `scripts/agents/setup.sh <agent>` once per clone (`scripts\agents\setup.bat` on Windows) to create the local files for your agent. Run it with `--help` for the supported agents.
+- Report bugs and request features in [GitHub Issues](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/issues). Do not post credentials, tokens or private student data.
+- For questions that do not belong in a public issue, write to [support@nei-isep.org](mailto:support@nei-isep.org).
+- Report security problems through the [Security Policy](https://github.com/Nucleo-Estudantes-Informatica-ISEP/.github/blob/master/SECURITY.md), never in a public issue.
+
+## Roadmap
+
+Planned work is tracked as issues on the [project board](https://github.com/orgs/Nucleo-Estudantes-Informatica-ISEP/projects/18). The monorepo setup comes first. The application code follows in a separate "Walking skeleton" epic.
 
 ## Contributing
 
 Branch from `dev` and open the pull request into `dev`. A reviewed `dev` to `main` pull request ships a release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and the [organisation guide](https://github.com/Nucleo-Estudantes-Informatica-ISEP/.github/blob/master/CONTRIBUTING.md) for commits, branches and pull requests.
 
+Every pull request into `dev` or `main` runs `Test, typecheck, lint & build`, the organisation's `Security` checks (secret scan and dependency review) and GitGuardian. Turborepo runs only the workspaces a pull request affects, and the workspaces that depend on them.
+
+### AI agents
+
+[`AGENTS.md`](AGENTS.md) holds the rules for AI agents. Run `scripts/agents/setup.sh <agent>` once per clone (`scripts\agents\setup.bat` on Windows) to create the local files for your agent. Run it with `--help` for the supported agents.
+
+## Authors and acknowledgment
+
+FallStack is built by [NEI-ISEP](https://github.com/Nucleo-Estudantes-Informatica-ISEP) and its [contributors](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/graphs/contributors).
+
 ## License
 
 FallStack is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+## Project status
+
+The repository holds the monorepo scaffold, tooling and CI. The application code has not been written yet.
