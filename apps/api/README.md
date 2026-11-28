@@ -2,18 +2,22 @@
 
 ## Description
 
-The FallStack API. It is the only component with database, storage and identity credentials, and the only OIDC client of AuthNEI.
+The FallStack API. It owns the data and the identity, and the web and admin apps get everything from it.
 
-- Serves all data to the web and admin apps over HTTP.
-- Acts as the backend for the browser sessions: it keeps the tokens on the server and gives the browser only a session cookie.
-- Publishes its OpenAPI spec to `packages/api-contract`, from which the apps generate their clients.
+Built with NestJS, TypeScript, Prisma, PostgreSQL, MinIO and Redis.
 
-Built with NestJS on the Fastify adapter, TypeScript, Prisma 6, PostgreSQL 16, MinIO, Redis, and Zod with `nestjs-zod`. The OpenAPI spec comes from `@nestjs/swagger`.
+The design is described in the [architecture documentation](../../docs/architecture).
+
+## Usage
+
+The scripts arrive with the first version of the API.
+
+Run a script of this workspace only with `pnpm --filter @fallstack/api <script>`. See the [root README](../../README.md) for the commands that run in every workspace.
 
 ## Contributing
 
-See the [root README](../../README.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
+See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Project status
 
-Scaffold only. The code, the scripts and the run instructions arrive with the first version of the API.
+Scaffold only.

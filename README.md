@@ -12,20 +12,22 @@ This repository is the new FallStack platform. It splits the Next.js monolith in
 
 ### Repository layout
 
-| Path                       | What it holds                                                                |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| [`apps/api`](apps/api)     | The API. The only component with database, storage and identity credentials. |
-| [`apps/web`](apps/web)     | The client web app: guest pages, QR flows and the PWA.                       |
-| [`apps/admin`](apps/admin) | The admin app, a single-page app that calls the API.                         |
-| [`apps/idle`](apps/idle)   | The static page shown out of season.                                         |
-| [`apps/ops`](apps/ops)     | The container that starts and stops the stack by season phase.               |
-| `packages/api-contract`    | The API contract and the clients generated from it.                          |
-| `packages/ui`              | UI components shared by the apps.                                            |
-| `packages/config`          | Shared tooling configuration.                                                |
-| `docs/`                    | Architecture and decision records.                                           |
-| `infra/`                   | Infrastructure.                                                              |
+| Path                                                         | What it holds                                                                |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| [`apps/api`](apps/api)                                       | The API. The only component with database, storage and identity credentials. |
+| [`apps/web`](apps/web)                                       | The client web app: guest pages, QR flows and the PWA.                       |
+| [`apps/admin`](apps/admin)                                   | The admin app, a single-page app that calls the API.                         |
+| [`apps/idle`](apps/idle)                                     | The static page shown out of season.                                         |
+| [`apps/ops`](apps/ops)                                       | The container that starts and stops the stack by season phase.               |
+| `packages/api-contract`                                      | The API contract and the clients generated from it.                          |
+| `packages/ui`                                                | UI components shared by the apps.                                            |
+| `packages/config`                                            | Shared tooling configuration.                                                |
+| [`docs/architecture`](docs/architecture)                     | The architecture documentation.                                              |
+| [`docs/architecture/decisions`](docs/architecture/decisions) | The architecture decision records.                                           |
+| [`docs/domain`](docs/domain)                                 | The domain documentation.                                                    |
+| `infra/`                                                     | Infrastructure.                                                              |
 
-The workspaces are named `@fallstack/<name>`. Each app has its own README.
+The workspaces are named `@fallstack/<name>`. Each app has its own README. The design is described in the [architecture documentation](docs/architecture).
 
 ## Installation
 
@@ -54,7 +56,7 @@ pnpm test       # run the tests of every workspace
 pnpm format     # fix formatting with Biome
 ```
 
-Turborepo runs each task in every workspace that defines a script with that name. Workspaces without one are skipped, so these commands do nothing yet.
+`pnpm lint` and `pnpm format` run Biome over the whole repository today. The other tasks, and the workspace part of `pnpm lint`, run in every workspace that defines a script with that name through Turborepo. Workspaces without one are skipped, and none define any yet, so `pnpm build`, `pnpm typecheck` and `pnpm test` do nothing for now.
 
 ## Support
 
