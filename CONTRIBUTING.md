@@ -1,6 +1,6 @@
 # Contributing
 
-This repository follows the organisation's [contributing guide](https://github.com/Nucleo-Estudantes-Informatica-ISEP/.github/blob/main/CONTRIBUTING.md) for commits, branches, pull requests, issues, reviews and agent rules.
+This repository follows the organisation's [contributing guide](https://github.com/Nucleo-Estudantes-Informatica-ISEP/.github/blob/master/CONTRIBUTING.md) for commits, branches, pull requests, issues, reviews and agent rules.
 This file only records what is specific to this repository.
 
 ## Branch workflow
