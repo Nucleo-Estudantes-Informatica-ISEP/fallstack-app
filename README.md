@@ -66,7 +66,7 @@ pnpm format     # fix formatting with Biome
 
 ## Roadmap
 
-Planned work is tracked as issues on the [project board](https://github.com/orgs/Nucleo-Estudantes-Informatica-ISEP/projects/18). The monorepo setup comes first. The application code follows in a separate "Walking skeleton" epic.
+Planned work is tracked as [issues](https://github.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-app/issues). NEI-ISEP members can also use the private [project board](https://github.com/orgs/Nucleo-Estudantes-Informatica-ISEP/projects/18). The monorepo setup comes first. The application code follows in a separate "Walking skeleton" epic.
 
 ## Contributing
 
