@@ -1,0 +1,39 @@
+version: 2
+
+updates:
+  # Root and every workspace manifest. The lockfile is pnpm-lock.yaml.
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /apps/*
+      - /packages/*
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # Pinned exactly, and a bump can change lint, format or type results.
+      # Keep them out of the bulk group so they get their own pull request.
+      # A dependency joins the first group that matches it, so this one comes first.
+      toolchain:
+        patterns:
+          - "@biomejs/biome"
+          - turbo
+          - typescript
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
