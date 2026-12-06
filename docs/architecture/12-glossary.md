@@ -15,6 +15,17 @@ The UI is Portuguese and the code is English.
 | `nei-member`              | An NEI role: staff who use scanners at talks and check-in.                                                                                                           |
 | Attendance period         | Half of an event day for check-in: morning (09:00 to 14:00) or afternoon (14:00 to 18:00), Europe/Lisbon. Independent of the schedule.                               |
 | Check-in                  | A student's attendance record for one event day and period.                                                                                                          |
+| Schedule                  | The timetable of the edition's days. It is made of schedule entries.                                                                                                 |
+| Schedule entry            | One item of the timetable: the day, the start and end time, and the activity.                                                                                        |
+| FAQ entry                 | A question and its answer on the public pages, in a set order.                                                                                                       |
+| Sponsor                   | A supporter of the edition that is not a participating company. It has a logo and a link.                                                                            |
+| Rank                      | The sponsorship tier at which a company takes part, such as Diamond or Gold. It decides how the company is shown.                                                    |
+| Interest                  | A topic that students and companies choose for their profiles.                                                                                                       |
+| Action completion         | The record that a student completed an action. A student's points are the sum of their completions.                                                                  |
+| Giveaway                  | The prize draw of the edition. Each draw picks one winner, with a chance proportional to the student's points.                                                       |
+| CV                        | The document a student uploads for companies. A company opens it through a saved student or an access grant.                                                         |
+| Legal document            | The privacy policy or the terms of use. Each has versions, and a published version never changes.                                                                    |
+| Acceptance                | A student's acceptance or withdrawal of one version of a legal document, with the time. Acceptance of the privacy policy is _consent_.                               |
 | Wrap-up                   | The end-of-edition procedure: CV ZIP files emailed to companies, check-ins deleted, CVs and saves wiped.                                                             |
 | Idle page                 | The static page shown when the live stack is stopped.                                                                                                                |
 | AuthNEI                   | NEI's Zitadel identity provider (OIDC).                                                                                                                              |

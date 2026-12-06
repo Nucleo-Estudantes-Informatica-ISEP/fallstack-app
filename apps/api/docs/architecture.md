@@ -98,6 +98,8 @@ flowchart LR
 
 ## Modules
 
+The business concepts these modules implement are in the [conceptual domain model](../../../docs/domain/conceptual-model.md).
+
 Depth says how much domain code a module has. _Edition_ data is cleared when a new edition starts. _Persistent_ data lasts across editions.
 
 | Module                                     | Depth            | Models                                                                                                                    | What it protects                                                                                                |
