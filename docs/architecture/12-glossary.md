@@ -22,7 +22,7 @@ The UI is Portuguese and the code is English.
 | Rank                      | The sponsorship tier at which a company takes part, such as Diamond or Gold. It decides how the company is shown.                                                    |
 | Interest                  | A topic that students and companies choose for their profiles.                                                                                                       |
 | Action completion         | The record that a student completed an action. A student's points are the sum of their completions.                                                                  |
-| Giveaway                  | The prize draw of the edition. Each draw picks one winner, with a chance proportional to the student's points.                                                       |
+| Giveaway                  | The prize draw of the edition. Each draw picks one winner, with a chance proportional to the student's points. The result is not recorded.                           |
 | CV                        | The document a student uploads for companies. A company opens it through a saved student or an access grant.                                                         |
 | Legal document            | The privacy policy or the terms of use. Each has versions, and a published version never changes.                                                                    |
 | Acceptance                | A student's acceptance or withdrawal of one version of a legal document, with the time. Acceptance of the privacy policy is _consent_.                               |

@@ -39,7 +39,7 @@ classDiagram
   Edition "1" o-- "0..*" Sponsor
   Edition "1" o-- "0..*" Action
   Edition "1" o-- "0..*" Company
-  Edition "1" -- "0..*" Giveaway
+  Edition "1" -- "1" Giveaway
   User <|-- Student
   User <|-- Employee
   Company "1" -- "0..*" Employee
@@ -58,7 +58,7 @@ classDiagram
   Student "1" -- "0..*" ActionCompletion
   Action "1" -- "0..*" ActionCompletion
   Company "0..1" -- "0..1" Action
-  Giveaway "0..*" -- "0..1" Student
+  Giveaway "1" -- "0..*" Student
   LegalDocument <|-- PrivacyPolicy
   LegalDocument <|-- TermsOfUse
   LegalDocument "1" *-- "1..*" DocumentVersion
@@ -85,7 +85,7 @@ classDiagram
   Edition "1" o-- "0..*" Sponsor : is supported by
   Edition "1" o-- "0..*" Action : offers
   Edition "1" o-- "0..*" Company : has participating
-  Edition "1" -- "0..*" Giveaway : holds
+  Edition "1" -- "1" Giveaway : holds
 ```
 
 **Edition.** One yearly event, and the frame for everything else. It has a schedule, a list of frequently asked questions, a set of actions to complete, a giveaway, the sponsors that support it and the companies that take part. FallStack keeps one edition at a time.
@@ -191,7 +191,7 @@ classDiagram
   Student "1" -- "0..*" ActionCompletion : makes
   Action "1" -- "0..*" ActionCompletion : is completed through
   Company "0..1" -- "0..1" Action : hosts the booth action
-  Giveaway "0..*" -- "0..1" Student : is won by
+  Giveaway "1" -- "0..*" Student : draws from
 ```
 
 **Pass.** A student's identity at the event. It is a personal QR code, a permanent code, and an optional Google Wallet card. Staff and employees scan it to recognise the student. Every student has one pass.
@@ -200,7 +200,7 @@ classDiagram
 
 **Action completion.** The fact that a student completed an action. A student completes each action once. A student's points are the sum of the points of their completions.
 
-**Giveaway.** The prize draw of the edition, which rewards the students who took part in the actions. An admin runs it. Each draw picks one winner among the students, and a student's chance is proportional to their points: a student with twice the points is twice as likely to win. A student with no points cannot win. The giveaway ends with the edition, because the points do.
+**Giveaway.** The prize draw of the edition, which rewards the students who took part in the actions. An admin runs it. Each draw picks one winner among the students, and a student's chance is proportional to their points: a student with twice the points is twice as likely to win. A student with no points cannot win. The admin can draw again. FallStack does not record the winners: the result is shown on screen only. The giveaway ends with the edition, because the points do.
 
 **Check-in.** A student's attendance for one event day and period. The period is the morning (09:00 to 14:00) or the afternoon (14:00 to 18:00). An NEI member records it by scanning the pass. A student has at most one check-in per day and period. Check-in does not depend on the schedule: it records that the student was at the event, not at a particular talk. The attendance list goes to DEI-ISEP.
 
@@ -232,7 +232,7 @@ classDiagram
 
 **Document version.** One published text of a legal document, with the date from which it applies. A published version never changes. A new text is a new version, and some versions need a new acceptance.
 
-**Acceptance.** A student's acceptance or withdrawal of one version of a legal document, with the time. Acceptances are kept as a history, and a new one never replaces an old one. A student's acceptance of the privacy policy is their _consent_. A student who has not given the required consent can still use FallStack, but loses what needs consent, such as sharing the CV with companies, until they accept. The student must accept the terms of use to sign up.
+**Acceptance.** A student's acceptance or withdrawal of one version of a legal document, with the time. Acceptances are kept as a history, and a new one never replaces an old one. A student's acceptance of the privacy policy is their _consent_. A student who has not given the required consent can still use FallStack, but loses what needs consent, such as sharing the CV with companies, until they accept. A student who has not accepted the required version of the terms of use cannot continue.
 
 ## Terms used
 
