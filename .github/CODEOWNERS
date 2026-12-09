@@ -8,6 +8,7 @@
 /LICENSE                    @Nucleo-Estudantes-Informatica-ISEP/architects
 /.agents/                   @Nucleo-Estudantes-Informatica-ISEP/architects
 /docs/                      @Nucleo-Estudantes-Informatica-ISEP/architects
+/apps/*/docs/               @Nucleo-Estudantes-Informatica-ISEP/architects
 /.github/                   @Nucleo-Estudantes-Informatica-ISEP/architects
 /infra/                     @Nucleo-Estudantes-Informatica-ISEP/architects
 /apps/api/prisma/           @Nucleo-Estudantes-Informatica-ISEP/architects
