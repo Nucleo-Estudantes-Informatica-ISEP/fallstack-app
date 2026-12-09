@@ -1,6 +1,6 @@
 # API architecture (`apps/api`)
 
-Decisions: [ADR004](../../../docs/architecture/decisions/ADR004-use-nestjs-on-fastify-for-api.md), [ADR005](../../../docs/architecture/decisions/ADR005-use-clean-architecture-feature-first.md), [ADR008](../../../docs/architecture/decisions/ADR008-generate-and-share-api-contract.md), [ADR020](../../../docs/architecture/decisions/ADR020-return-errors-as-problem-responses.md), [ADR035](../../../docs/architecture/decisions/ADR035-use-prisma-migrate-for-schema-changes.md), [ADR036](../../../docs/architecture/decisions/ADR036-expire-and-revoke-wallet-passes.md), [ADR037](../../../docs/architecture/decisions/ADR037-queue-file-deletions-durably.md), [ADR038](../../../docs/architecture/decisions/ADR038-upload-company-mp4-videos.md).
+Decisions: [ADR004](../../../docs/architecture/decisions/ADR004-use-nestjs-on-fastify-for-api.md), [ADR005](../../../docs/architecture/decisions/ADR005-use-clean-architecture-feature-first.md), [ADR042](../../../docs/architecture/decisions/ADR042-split-users-from-auth.md), [ADR043](../../../docs/architecture/decisions/ADR043-give-every-aggregate-a-domain-layer.md), [ADR008](../../../docs/architecture/decisions/ADR008-generate-and-share-api-contract.md), [ADR020](../../../docs/architecture/decisions/ADR020-return-errors-as-problem-responses.md), [ADR035](../../../docs/architecture/decisions/ADR035-use-prisma-migrate-for-schema-changes.md), [ADR036](../../../docs/architecture/decisions/ADR036-expire-and-revoke-wallet-passes.md), [ADR037](../../../docs/architecture/decisions/ADR037-queue-file-deletions-durably.md), [ADR038](../../../docs/architecture/decisions/ADR038-upload-company-mp4-videos.md).
 
 The API holds all data and business rules. It is the only part of FallStack that talks to PostgreSQL, MinIO, Redis and AuthNEI. System context, sessions, API conventions, caching and deployment are in [docs/architecture](../../../docs/architecture/README.md) (chapters 5, 7 and 8). This page covers only what is inside the API.
 
@@ -47,7 +47,7 @@ If a piece of code does not fit, ask before adding a folder.
 
 ## Inside a module
 
-A module with real business rules has four layers. The example is `students`.
+A module that holds an aggregate has four layers. The example is `students`.
 
 ```text
 students/
@@ -59,7 +59,7 @@ students/
 └── test/             in-memory fakes
 ```
 
-A simple module that only stores and serves content uses a lean form: no `domain/`, just a store interface, services and controllers. Add `domain/` only when a real rule appears.
+A module has a `domain/` layer when it holds an aggregate, however small, so business rules live in value objects and aggregates. Input checks stay in Zod at the HTTP edge: types, required fields, body size and identifier formats. A module without an aggregate has no `domain/`: `auth`, `media`, `audit`, `reporting` and `editions`. See [ADR043](../../../docs/architecture/decisions/ADR043-give-every-aggregate-a-domain-layer.md).
 
 ## Dependency rules
 
@@ -98,7 +98,7 @@ flowchart LR
 
 ## Modules
 
-Depth says how much domain code a module has. _Edition_ data is cleared when a new edition starts. _Persistent_ data lasts across editions.
+Depth says how much domain code a module has. A light module has a small domain layer with a few rules. _Edition_ data is cleared when a new edition starts. _Persistent_ data lasts across editions.
 
 | Module                                     | Depth            | Models                                                                                                                    | What it protects                                                                                                |
 | ------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -107,11 +107,12 @@ Depth says how much domain code a module has. _Edition_ data is cleared when a n
 | `passes`                                   | Medium           | `WalletPass`                                                                                                              | Single-use QR tokens. Permanent code format and uniqueness. Wallet issuance that is safe to retry.              |
 | `saved-students`                           | Medium           | `SavedStudent` (edition)                                                                                                  | One save per company and student. The booth action. Access to the profile.                                      |
 | `students`                                 | Medium           | `Student`                                                                                                                 | Student number, consent version, CV retention, profile visibility, year and course.                             |
-| `companies`                                | Lean             | `Company` and its profile and style, `CompanyRank`, `Employee` (all persistent; active flag and rank change each edition) | The employee invite code is stored hashed.                                                                      |
-| `sponsors`, `faq`, `schedule`, `interests` | Lean             | `Sponsor`, `FaqEntry`, `ScheduleEvent`, `Interest`                                                                        | Content with ordering. The schedule checks for overlaps within a day.                                           |
+| `companies`                                | Light            | `Company` and its profile and style, `CompanyRank`, `Employee` (all persistent; active flag and rank change each edition) | The employee invite code is stored hashed.                                                                      |
+| `sponsors`, `faq`, `schedule`, `interests` | Light            | `Sponsor`, `FaqEntry`, `ScheduleEvent`, `Interest`                                                                        | Content with ordering. The schedule checks for overlaps within a day.                                           |
 | `media`, `audit`                           | Infrastructure   | `StorageDeletion` (retry queue), `AuditEntry` (kept one year)                                                             | File storage and deletion, image conversion and the logo sanitiser. The audit trail.                            |
 | `reporting`                                | Queries only     | none                                                                                                                      | Dashboards, statistics, the weighted giveaway draw.                                                             |
-| `auth`                                     | No domain        | `User` (a plain record)                                                                                                   | The login flow and the session.                                                                                 |
+| `users`                                    | Medium           | `User`                                                                                                                    | The link to AuthNEI, set once. The verified email. The active flag.                                             |
+| `auth`                                     | No domain        | none                                                                                                                      | The login flow and the session. It uses `users`.                                                                |
 | `editions`                                 | Application only | none                                                                                                                      | "Start new edition", the wrap-up and the wrap-up status that ops reads.                                         |
 
 ## Data and files

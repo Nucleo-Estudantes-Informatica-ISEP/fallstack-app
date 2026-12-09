@@ -1,6 +1,6 @@
 # ADR005: Use clean architecture, feature first
 
-Status: Accepted
+Status: Superseded in part by [ADR043](ADR043-give-every-aggregate-a-domain-layer.md)
 Date: 2026-12-04
 
 ## Context

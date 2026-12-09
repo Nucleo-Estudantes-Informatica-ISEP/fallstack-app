@@ -20,7 +20,7 @@ The UI is Portuguese and the code is English.
 | AuthNEI                   | NEI's Zitadel identity provider (OIDC).                                                                                                                              |
 | Monolith                  | The current Next.js application, `fallstack-website`.                                                                                                                |
 | Cutover                   | The one off-season switch from the monolith to the new stack.                                                                                                        |
-| Walking skeleton          | The first end-to-end slice of the new stack: API scaffold, `auth` and one module, deployed behind Traefik.                                                           |
+| Walking skeleton          | The first end-to-end slice of the new stack: API scaffold, `users`, `auth` and one module, deployed behind Traefik.                                                  |
 | Ops controller            | The container that starts and stops the stack by date through the Coolify API.                                                                                       |
 | Migrator                  | The API image target that runs database migrations before the API is healthy.                                                                                        |
 | Expand, migrate, contract | The order for changing a column that must change while the live stack runs: add the new one, move the data and the readers, then remove the old one.                 |

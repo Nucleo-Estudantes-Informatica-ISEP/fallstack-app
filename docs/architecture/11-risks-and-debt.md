@@ -46,7 +46,7 @@ Each item is open until the "Before" milestone. Items marked `NEI` also need NEI
 | Add `.github/dependabot.yml`. Decide on pinning Actions to a commit SHA.                                                                                                   | [08](08-concepts.md#87-testing-and-supply-chain)                  |
 | Confirm the current majors of Next.js, NestJS, Prisma and TanStack when scaffolding                                                                                        | [04](04-solution-strategy.md#41-technology)                       |
 
-**Next step.** Finish the cutover checklist and the R-1 estimate. Then build a walking skeleton that also tests the two CSP groups: the API scaffold, the `auth` module and one reference module, deployed behind Traefik and serving one real route.
+**Next step.** Finish the cutover checklist and the R-1 estimate. Then build a walking skeleton that also tests the two CSP groups: the API scaffold, the `users` and `auth` modules and one reference module, deployed behind Traefik and serving one real route.
 
 ## 11.3 Technical debt
 
