@@ -29,7 +29,7 @@ Each app has its own architecture page, next to its code:
 | Idle  | [apps/idle/docs/architecture.md](../../apps/idle/docs/architecture.md)   |
 | Ops   | [apps/ops/docs/architecture.md](../../apps/ops/docs/architecture.md)     |
 
-The business concepts and how they relate are in [docs/domain](../domain/conceptual-model.md).
+The business concepts and the domain design of the API modules are in [docs/domain](../domain/README.md).
 
 **Where a fact lives.** A fact that concerns more than one app goes in this folder. A fact that concerns one app goes in that app's page and changes in the same pull request as its code. Each fact has one home. Everywhere else links to it.
 

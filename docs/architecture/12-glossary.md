@@ -9,6 +9,9 @@ The UI is Portuguese and the code is English.
 | Action                    | A task a student completes by scanning a QR code at a talk or booth, for points.                                                                                     |
 | Pass                      | A student's identity at the event: a personal QR code, a permanent code and an optional Google Wallet card.                                                          |
 | Permanent code            | A student's typed or Wallet code. Six characters A-Z0-9. Older four-character codes stay valid.                                                                      |
+| Wallet card               | The record of a student's Google Wallet card, which shows the permanent code. Optional.                                                                              |
+| Contact email             | The ISEP email a student gives at signup. It is separate from the AuthNEI identity.                                                                                  |
+| Student number            | A student's ISEP number, seven digits. Optional.                                                                                                                     |
 | QR token                  | A signed, short-lived code in a QR code. Personal tokens are single use. Action tokens rotate every 15 seconds.                                                      |
 | Access grant              | A company's permission to view one student's profile, kept in Redis for 15 minutes after a scan.                                                                     |
 | Saved student             | A company's saved record of a student. One per student and company. Cleared at the wrap-up.                                                                          |
@@ -21,6 +24,9 @@ The UI is Portuguese and the code is English.
 | Sponsor                   | A supporter of the edition that is not a participating company. It has a logo and a link.                                                                            |
 | Rank                      | The sponsorship tier at which a company takes part, such as Diamond or Gold. It decides how the company is shown.                                                    |
 | Interest                  | A topic that students and companies choose for their profiles.                                                                                                       |
+| Course                    | A degree programme at ISEP. A student studies one course.                                                                                                            |
+| Action trigger            | What completes an action: a QR scan, or a system event such as a CV upload.                                                                                          |
+| Hidden name               | An optional text a student sees instead of an action's name until they complete it.                                                                                  |
 | Action completion         | The record that a student completed an action. A student's points are the sum of their completions.                                                                  |
 | Giveaway                  | The prize draw of the edition. Each draw picks one winner, with a chance proportional to the student's points. The result is not recorded.                           |
 | CV                        | The document a student uploads for companies. A company opens it through a saved student or an access grant.                                                         |

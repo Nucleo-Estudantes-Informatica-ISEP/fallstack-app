@@ -98,7 +98,7 @@ flowchart LR
 
 ## Modules
 
-The business concepts these modules implement are in the [conceptual domain model](../../../docs/domain/conceptual-model.md).
+The business concepts these modules implement, and the domain design of each module, are in the [domain documentation](../../../docs/domain/README.md).
 
 Depth says how much domain code a module has. _Edition_ data is cleared when a new edition starts. _Persistent_ data lasts across editions.
 
@@ -111,9 +111,11 @@ Depth says how much domain code a module has. _Edition_ data is cleared when a n
 | `students`                                 | Medium           | `Student`                                                                                                                 | Student number, consent version, CV retention, profile visibility, year and course.                             |
 | `companies`                                | Lean             | `Company` and its profile and style, `CompanyRank`, `Employee` (all persistent; active flag and rank change each edition) | The employee invite code is stored hashed.                                                                      |
 | `sponsors`, `faq`, `schedule`, `interests` | Lean             | `Sponsor`, `FaqEntry`, `ScheduleEvent`, `Interest`                                                                        | Content with ordering. The schedule checks for overlaps within a day.                                           |
+| `courses`                                  | Lean             | `Course`                                                                                                                  | The list of courses students choose from. Course names are unique.                                              |
 | `media`, `audit`                           | Infrastructure   | `StorageDeletion` (retry queue), `AuditEntry` (kept one year)                                                             | File storage and deletion, image conversion and the logo sanitiser. The audit trail.                            |
 | `reporting`                                | Queries only     | none                                                                                                                      | Dashboards, statistics, the weighted giveaway draw.                                                             |
-| `auth`                                     | No domain        | `User` (a plain record)                                                                                                   | The login flow and the session.                                                                                 |
+| `users`                                    | Medium           | `User`                                                                                                                    | The link to AuthNEI, set once. The verified email. The active flag.                                             |
+| `auth`                                     | No domain        | none                                                                                                                      | The login flow and the session. It uses `users`.                                                                |
 | `editions`                                 | Application only | none                                                                                                                      | "Start new edition", the wrap-up and the wrap-up status that ops reads.                                         |
 
 ## Data and files
