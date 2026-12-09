@@ -8,13 +8,13 @@ FallStack is an annual event run by NEI-ISEP. It connects ISEP students with com
 
 The model is drawn as UML class diagrams, one per topic, so that each one stays readable.
 
-| Symbol                | Meaning                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| Plain line            | Association: the two concepts are related.                                                              |
-| Filled diamond        | Composition: the part cannot exist without the whole, and ends with it.                                 |
-| Hollow diamond        | Aggregation: the whole groups parts that also exist on their own.                                       |
-| Hollow triangle       | Generalisation: the concept at the triangle is the general one, and the other is a kind of it ("is a"). |
-| Numbers at a line end | How many of that concept relate to one of the concept at the other end. `0..*` means zero or more.      |
+| Symbol                | Meaning                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Plain line            | Association: the two concepts are related.                                                                        |
+| Filled diamond        | Composition: the part cannot exist without the whole, and ends with it.                                           |
+| Hollow diamond        | Aggregation: the whole groups parts that also exist on their own.                                                 |
+| Hollow triangle       | Generalisation: the concept at the triangle is the general one, and the other is a specialisation of it ("is a"). |
+| Numbers at a line end | How many of that concept relate to one of the concept at the other end. `0..*` means zero or more.                |
 
 For example, in `Company "1" — "0..*" Employee`, one company has zero or more employees, and one employee has exactly one company.
 
@@ -44,10 +44,12 @@ classDiagram
   User <|-- Employee
   Company "1" -- "0..*" Employee
   Company "0..*" -- "1" Rank
-  Rank "1" *-- "0..1" RankStyling
+  Rank "1" *-- "1" RankStyling
+  Rank "1" *-- "1" RankPermissions
   Company "1" *-- "0..1" CompanyProfile
   Company "0..*" -- "0..*" Interest
   Student "0..*" -- "0..*" Interest
+  Student "0..*" -- "1" Course
   Company "1" -- "0..*" SavedStudent
   Student "1" -- "0..*" SavedStudent
   Company "1" -- "0..*" AccessGrant
@@ -123,15 +125,17 @@ classDiagram
   User <|-- Employee
   Company "1" -- "0..*" Employee : employs
   Company "0..*" -- "1" Rank : takes part with
-  Rank "1" *-- "0..1" RankStyling : is shown with
+  Rank "1" *-- "1" RankStyling : is shown with
+  Rank "1" *-- "1" RankPermissions : grants
   Company "1" *-- "0..1" CompanyProfile : presents itself with
   Company "0..*" -- "0..*" Interest : is interested in
   Student "0..*" -- "0..*" Interest : is interested in
+  Student "0..*" -- "1" Course : studies
 ```
 
-**User.** A person who can sign in. Identity and roles come from AuthNEI, NEI's identity provider. A user can be a student, an employee, or neither. A guest who only reads the public pages is not a user.
+**User.** A person who can sign in, with a name and an email. Identity and roles come from AuthNEI, NEI's identity provider. A user can be a student, an employee, or neither. A guest who only reads the public pages is not a user.
 
-**Student.** A user with a student profile: name, year and course, short bio, links, avatar and a CV. The student gives consent to the privacy policy and accepts the terms of use. Each student has a code that identifies them at the event.
+**Student.** A user with a student profile: course and year, short bio, links, avatar and a CV. The student gives consent to the privacy policy and accepts the terms of use. Each student has a code that identifies them at the event.
 
 **Employee.** A user who works for exactly one company and represents it at the event. An employee scans students, views their profiles and saves students for the company.
 
@@ -139,11 +143,15 @@ classDiagram
 
 **Company.** An organisation that takes part in an edition. It has a name, a logo and a website. It is shown on the public pages only when it is active. A company that registers itself stays inactive until an admin approves it.
 
-**Rank.** The level at which a company takes part, for example Diamond or Gold. It is a sponsorship tier. An admin creates and orders ranks. A company has one rank in an edition, and the rank decides how the company is shown: whether it has its own page, whether that page has a promotional video, and whether the company is featured on the home page.
+**Rank.** The level at which a company takes part, for example Diamond or Gold. It is a sponsorship tier. An admin creates and orders ranks. A company has one rank in an edition, and the rank decides how the company is shown, through its styling and its permissions.
 
-**Rank styling.** The look of a rank: its colours and the display options above. It belongs to the rank, not to a company.
+**Rank styling.** The look of a rank: its colours. It belongs to the rank, not to a company.
+
+**Rank permissions.** What the companies of a rank get on the pages: whether they have their own page, whether that page has a promotional video, and whether they are featured on the home page. They belong to the rank, not to a company.
 
 **Company profile.** What a company says about itself on its own page: a description, a video, social links and a few facts. Which parts appear depends on the rank.
+
+**Course.** A degree programme at ISEP. A student studies one course.
 
 **Interest.** A topic, such as a technology or a field, that students and companies choose for their profiles. It lets each side see what the other cares about.
 
@@ -224,7 +232,7 @@ classDiagram
   Acceptance "0..*" -- "1" DocumentVersion : is of
 ```
 
-**Legal document.** A text that governs the use of FallStack and that students must accept. There are two kinds: the privacy policy and the terms of use. Each has versions.
+**Legal document.** A text that governs the use of FallStack and that students must accept. There are two types: the privacy policy and the terms of use. Each has versions.
 
 **Privacy policy.** The document that says what FallStack does with students' data.
 
